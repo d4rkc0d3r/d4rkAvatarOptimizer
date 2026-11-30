@@ -1,3 +1,7 @@
+## v4.7.6
+### Bug Fixes
+* Fix crash when optimizer tries to read a memory only shader.
+
 ## v4.7.5
 ### Changes
 * Bump max supported vrcsdk version to 3.11.x

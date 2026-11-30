@@ -200,8 +200,10 @@ namespace d4rkpl4y3r.AvatarOptimizer
 
         public static List<ParsedShader> ParseAndCacheAllShaders(IEnumerable<Shader> shaders, bool overrideAlreadyCached, System.Action<int, int> progressCallback = null)
         {
-            var analyzers = shaders.Distinct()
-                .Where(s => overrideAlreadyCached || !parsedShaderCache.ContainsKey(s.name))
+            var originals = shaders.ToList();
+            var analyzers = originals
+                .Distinct()
+                .Where(s => s != null && (overrideAlreadyCached || !parsedShaderCache.ContainsKey(s.name)))
                 .Select(s => new ShaderAnalyzer(s.name, AssetDatabase.GetAssetPath(s)))
                 .ToArray();
             Profiler.StartSection("ShaderAnalyzer.Parse()");
@@ -216,7 +218,7 @@ namespace d4rkpl4y3r.AvatarOptimizer
             Profiler.EndSection();
             foreach (var a in analyzers)
                 parsedShaderCache[a.parsedShader.name] = a.parsedShader;
-            return shaders.Select(s => parsedShaderCache[s.name]).ToList();
+            return originals.Select(o => o == null ? null : parsedShaderCache[o.name]).ToList();
         }
 
         private ParsedShader parsedShader;
@@ -231,7 +233,17 @@ namespace d4rkpl4y3r.AvatarOptimizer
         {
             parsedShader = new ParsedShader();
             parsedShader.name = shaderName;
-            filePath = Path.GetFullPath(shaderPath);
+            try
+            {
+                filePath = Path.GetFullPath(shaderPath);
+            }
+            catch (System.Exception)
+            {
+                parsedShader.errorMessage = $"Failed to get full path.";
+                parsedShader.parsedCorrectly = false;
+                doneParsing = true;
+                return;
+            }
             parsedShader.filePath = filePath;
             maxIncludes = 1000;
             if (shaderPath.EndsWith(".orlshader") || shaderPath.EndsWith(".orlconfshader"))
