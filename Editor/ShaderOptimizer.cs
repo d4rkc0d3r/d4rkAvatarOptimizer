@@ -638,7 +638,7 @@ namespace d4rkpl4y3r.AvatarOptimizer
                 wrapperStructs.Add(outParamType + " d4rkAvatarOptimizer_geometryOutput;");
                 wrapperStructs.Add("};");
             }
-            int insertIndex = output.FindLastIndex(s => !s.StartsWithSimple("#") && !s.StartsWithSimple("[")) + 1;
+            int insertIndex = output.FindLastIndex(s => !s.StartsWithSimple("#") && !s.StartsWithSimple("[") && !s.StartsWithSimple("//")) + 1;
             output.InsertRange(insertIndex, wrapperStructs);
             string line = source[sourceLineIndex];
             while (line != "{" && sourceLineIndex < source.Count - 1)
@@ -662,11 +662,12 @@ namespace d4rkpl4y3r.AvatarOptimizer
             {
                 output.Add("d4rkAvatarOptimizer_MaterialID = d4rkAvatarOptimizer_inputWrapper[0].d4rkAvatarOptimizer_MeshMaterialID & 0xFFFF;");
                 output.Add("d4rkAvatarOptimizer_MeshID = d4rkAvatarOptimizer_inputWrapper[0].d4rkAvatarOptimizer_MeshMaterialID >> 16;");
-                output.Add(inParam.type + " " + inParam.name + "[" + inParam.arraySize + "];");
-                for (int i = 0; i < inParam.arraySize; i++)
-                {
-                    output.Add(inParam.name + "[" + i + "] = d4rkAvatarOptimizer_inputWrapper[" + i + "].d4rkAvatarOptimizer_geometryInput;");
-                }
+                // Initialize the whole array in its declaration. With element-wise assignment FXC treats the array
+                // as potentially uninitialized once the shader writes to it with a loop index.
+                output.Add(inParam.type + " " + inParam.name + "[" + inParam.arraySize + "] = { "
+                    + string.Join(", ", Enumerable.Range(0, inParam.arraySize)
+                        .Select(i => "d4rkAvatarOptimizer_inputWrapper[" + i + "].d4rkAvatarOptimizer_geometryInput"))
+                    + " };");
             }
             InjectDummyCBufferUsage("return;");
             InjectIsActiveMeshCheck("return;");
