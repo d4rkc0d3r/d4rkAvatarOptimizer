@@ -1824,6 +1824,8 @@ public class d4rkAvatarOptimizer : MonoBehaviour, VRC.SDKBase.IEditorOnly
                 {
                     continue;
                 }
+                if (!IsRelevantBindingForSkinnedMeshMerge(otherBinding))
+                    return cache_RendererHaveSameAnimationCurves[(a, b)] = $"Animation clip '{clip.name}' binding '{FormatBinding(binding)}' can't use NaNimation but '{otherBinding.path}' can";
                 var curve = AnimationUtility.GetEditorCurve(clip, binding);
                 var otherCurve = AnimationUtility.GetEditorCurve(clip, otherBinding);
                 if (!AnimationCurvesHaveSameKeys(curve, otherCurve))
