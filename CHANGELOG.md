@@ -1,3 +1,8 @@
+## v4.7.7
+### Bug Fixes
+* Fix shader error when preprocessor parser injected line comments next to geometry shader function declaration. [(more)](https://github.com/d4rkc0d3r/d4rkAvatarOptimizer/pull/220)
+  * This impacted poi geometric dissolve.
+
 ## v4.7.6
 ### Bug Fixes
 * Fix crash when optimizer tries to read a memory only shader.

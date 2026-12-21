@@ -681,6 +681,11 @@ namespace d4rkpl4y3r.AvatarOptimizer
             {
                 line = source[sourceLineIndex];
                 line = ReplaceConstants(line);
+                if (line.StartsWithSimple("//"))
+                {
+                    output.Add(line);
+                    continue;
+                }
                 if (line == "}")
                 {
                     output.Add(line);
