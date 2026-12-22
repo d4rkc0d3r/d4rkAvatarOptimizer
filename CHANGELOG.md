@@ -3,6 +3,7 @@
 * Fix shader error when preprocessor parser injected line comments next to geometry shader function declaration. [(more)](https://github.com/d4rkc0d3r/d4rkAvatarOptimizer/pull/220)
   * This impacted poi geometric dissolve.
 * Fix material swaps not applying their re-pathing logic to slots that have a "null" material in them.
+* Fix material swap binding changes not getting logged.
 
 ## v4.7.6
 ### Bug Fixes

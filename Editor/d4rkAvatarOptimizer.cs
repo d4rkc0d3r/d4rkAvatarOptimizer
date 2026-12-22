@@ -2420,8 +2420,10 @@ public class d4rkAvatarOptimizer : MonoBehaviour, VRC.SDKBase.IEditorOnly
                     }
                 }
             }
-            var newBinding = FixAnimationBinding(binding, ref changed);
-            SetObjectReferenceCurve(newBinding, curve);
+            var fixedBinding = FixAnimationBinding(binding, ref changed);
+            if (fixedBinding != binding)
+                changedBindings.Add((binding, fixedBinding));
+            SetObjectReferenceCurve(fixedBinding, curve);
         }
         if (lastUsedKeyframeTime == -1 && lastUnusedKeyframeTime > -1) {
             var newDummyClip = CopyClipHeader(clip);
