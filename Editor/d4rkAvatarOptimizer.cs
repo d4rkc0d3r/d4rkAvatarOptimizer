@@ -5850,7 +5850,7 @@ public class d4rkAvatarOptimizer : MonoBehaviour, VRC.SDKBase.IEditorOnly
 
             (string path, int index) GetOriginalSlot((string path, int index) slot) {
                 if (!materialSlotRemap.TryGetValue(slot, out var remap)) {
-                    Debug.LogWarning($"Could not find original material slot for {slot.path}.{slot.index}");
+                    LogToFile($"- WARN: Could not find original material slot for {slot.path}.{slot.index}");
                     materialSlotRemap[slot] = remap = slot;
                 }
                 return remap;
@@ -5867,13 +5867,13 @@ public class d4rkAvatarOptimizer : MonoBehaviour, VRC.SDKBase.IEditorOnly
 
             for (int i = 0; i < uniqueMatchedMaterials.Count; i++)
             {
+                var originalSlot = GetOriginalSlot((meshPath, matchedSlots[i][0].index));
+                AddAnimationPathChange((originalSlot.path, $"m_Materials.Array.data[{originalSlot.index}]", typeof(SkinnedMeshRenderer)),
+                    (meshPath, $"m_Materials.Array.data[{i}]", typeof(SkinnedMeshRenderer)));
                 if (uniqueMatchedMaterials[i][0].material == null)
                     continue;
-                var originalSlot = GetOriginalSlot((meshPath, matchedSlots[i][0].index));
                 if (uniqueMatchedMaterials[i].Count == 1)
                 {
-                    AddAnimationPathChange((originalSlot.path, $"m_Materials.Array.data[{originalSlot.index}]", typeof(SkinnedMeshRenderer)),
-                        (meshPath, $"m_Materials.Array.data[{i}]", typeof(SkinnedMeshRenderer)));
                     if (!optimizedSlotSwapMaterials.TryGetValue(originalSlot, out var optimizedSwapMaterials))
                     {
                         optimizedSlotSwapMaterials[originalSlot] = optimizedSwapMaterials = new Dictionary<Material, Material>();
