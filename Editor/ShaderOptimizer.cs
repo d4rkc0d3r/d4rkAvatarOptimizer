@@ -967,9 +967,9 @@ namespace d4rkpl4y3r.AvatarOptimizer
 
         private void InjectOptimizerDefines()
         {
+            output.Add("#define OPTIMIZER_ENABLED 1");
             if (!inlineReplaceConstants)
                 return;
-            output.Add("#define OPTIMIZER_ENABLED 1");
             foreach (var prop in poiUsedPropertyDefines)
             {
                 if (!prop.Value)

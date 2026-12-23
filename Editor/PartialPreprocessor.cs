@@ -285,9 +285,9 @@ namespace d4rkpl4y3r.AvatarOptimizer
             if (currentPassID < 0 || currentPassID >= parsedShader.passes.Count)
                 return;
             var currentKnownDefines = knownDefines.Peek();
+            currentKnownDefines["OPTIMIZER_ENABLED"] = (true, 1);
             if (options.inlineReplaceConstants)
             {
-                currentKnownDefines["OPTIMIZER_ENABLED"] = (true, 1);
                 foreach (var prop in options.poiUsedPropertyDefines)
                 {
                     currentKnownDefines[prop.Key] = (prop.Value, prop.Value ? (int?)1 : null);
